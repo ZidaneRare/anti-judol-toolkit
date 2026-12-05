@@ -1,0 +1,14 @@
+{
+  "submission_id": "",
+  "team": "",
+  "seed_domain": "",
+  "category_claim": "judol",
+  "found_at": "",
+  "claims": [
+    {"item_code": "EVID_BASIC", "evidence_page": 3}
+  ],
+  "cluster_claim": [],
+  "tools_used": [],
+  "ai_used": ["deepseek/deepseek-v4.1-flash:uncensored via api.netra.sh"],
+  "contact": ""
+}

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Dossier {{SEED}}</title>
+<!--
+  TEMPLATE DOSSIER — Hackathon 303 (struktur Lampiran D handbook)
+  - Isian bertanda {{...}} diisi otomatis oleh build-dossier.ps1 dari claims.json. JANGAN diubah manual.
+  - Bagian bertanda "ISI:" kamu isi sendiri. Hapus baris contoh yang tidak dipakai.
+  - Screenshot taruh di folder bukti/ lalu panggil: <img src="bukti/nama-file.png">
+  - Setiap <section class="page"> mulai di halaman baru. Nomor halaman = nomor bagian
+    (sampul=1, claims=2, bukti aktif=3, ... tindakan=9, penutup=10) SELAMA tiap bagian muat 1 halaman.
+    Kalau satu bagian kepanjangan, halaman berikutnya bergeser: cek ringkasan build lalu sesuaikan evidence_page.
+-->
+<style>
+  @page {
+    size: A4; margin: 18mm 16mm 18mm 16mm;
+    @top-left   { content: "Dossier · {{SEED}}"; font: 9px sans-serif; color: #666; }
+    @top-right  { content: "{{SUBMISSION_ID}}"; font: 9px sans-serif; color: #666; }
+    @bottom-right { content: "Hal. " counter(page) " / " counter(pages); font: 9px sans-serif; color: #666; }
+  }
+  body { font: 10.5pt/1.45 "Segoe UI", Arial, sans-serif; color: #111; }
+  section.page { break-before: page; }
+  section.page:first-of-type { break-before: auto; }
+  h1 { font-size: 20pt; margin: 0 0 4px; }
+  h2 { font-size: 14pt; border-bottom: 2px solid #111; padding-bottom: 3px; margin: 0 0 10px; }
+  h3 { font-size: 11pt; margin: 14px 0 6px; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0 10px; font-size: 9.5pt; }
+  th, td { border: 1px solid #bbb; padding: 4px 6px; text-align: left; vertical-align: top; }
+  th { background: #eee; }
+  pre { font: 8.5pt/1.35 Consolas, monospace; background: #f4f4f4; border: 1px solid #ddd; padding: 8px; white-space: pre-wrap; word-break: break-all; }
+  img { max-width: 100%; max-height: 120mm; border: 1px solid #999; display: block; margin: 6px 0; }
+  .cap { font-size: 8.5pt; color: #444; margin-top: -2px; }
+  .box { border-left: 4px solid #333; background: #f6f6f6; padding: 6px 10px; margin: 8px 0; }
+  .meta td:first-child { width: 32%; font-weight: 600; }
+  .todo { color: #b00; }
+</style>
+</head>
+<body>
+
+<!-- ========== 1. SAMPUL ========== -->
+<section class="page">
+  <h1>Dossier Bukti — {{SEED}}</h1>
+  <p>Hackathon 303 · Berantas Web Ilegal di Indo</p>
+  <table class="meta">
+    <tr><td>Submission ID</td><td>{{SUBMISSION_ID}}</td></tr>
+    <tr><td>Tim</td><td>{{TEAM}}</td></tr>
+    <tr><td>Seed domain</td><td>{{SEED}}</td></tr>
+    <tr><td>Kategori</td><td>{{CATEGORY}}</td></tr>
+    <tr><td>Waktu temuan (found_at)</td><td>{{FOUND_AT}}</td></tr>
+    <tr><td>Dokumen dibuat</td><td>{{GENERATED}}</td></tr>
+  </table>
+  <h3>Ringkasan</h3>
+  <p class="todo">ISI: 3–5 kalimat. Apa situs ini, kenapa judol/penipuan, temuan paling kuat (klaster berapa domain, instrumen pembayaran, tindakan yang sudah dilakukan).</p>
+  <h3>Tabel klaim</h3>
+  {{CLAIMS_TABLE}}
+  <h3>Pernyataan integritas</h3>
+  <div class="box">Seluruh bukti dalam dokumen ini diambil dari halaman dan sumber publik secara read-only.
+  Tangkapan layar tidak diedit, menampilkan URL dan waktu pengambilan. Tidak ada akses tanpa izin,
+  perusakan, pengambilalihan akun, atau serangan terhadap layanan. Nomor tiket/aduan ditulis persis seperti
+  pada sistem asalnya.</div>
+</section>
+
+<!-- ========== 2. CLAIMS.JSON ========== -->
+<section class="page">
+  <h2>2. claims.json</h2>
+  <p>Disalin persis dari berkas yang dikirim.</p>
+  <pre>{{CLAIMS_JSON}}</pre>
+</section>
+
+<!-- ========== 3. BUKTI AKTIF ========== -->
+<section class="page">
+  <h2>3. Bukti aktif</h2>
+  <p class="cap">Item terkait: EVID_BASIC, EVID_ACTIVE, EVID_FINGERPRINT, LINK_ALT</p>
+  <h3>Screenshot utama</h3>
+  <p class="todo">ISI: screenshot halaman depan yang memperlihatkan bar URL + jam/tanggal.</p>
+  <!-- <img src="bukti/01-home.png"> -->
+  <p class="cap">Diambil: ISI waktu (WIB) · URL: https://{{SEED}}/</p>
+  <h3>Header HTTP (kutip yang relevan saja)</h3>
+  <pre>ISI: hasil  curl.exe -sI https://{{SEED}}/  (cukup baris status, server, location)</pre>
+  <h3>DNS / WHOIS / infrastruktur</h3>
+  <table>
+    <tr><th>Data</th><th>Nilai</th><th>Sumber</th></tr>
+    <tr><td>IP (A record)</td><td>ISI</td><td>osint.py resolve</td></tr>
+    <tr><td>NS</td><td>ISI</td><td>Resolve-DnsName -Type NS</td></tr>
+    <tr><td>Registrar / tgl daftar</td><td>ISI</td><td>WHOIS</td></tr>
+    <tr><td>CDN / hosting</td><td>ISI</td><td>header / ASN</td></tr>
+  </table>
+  <h3>Permalink arsip</h3>
+  <p>ISI: link web.archive.org (osint.py archive / Save Page Now)</p>
+  <h3>Link alternatif / mirror (LINK_ALT, minimal 2)</h3>
+  <p class="todo">ISI: halaman "link alternatif" + daftar mirror yang terpampang. Hapus bila tidak ada.</p>
+</section>
+
+<!-- ========== 4. ELEMEN JUDOL ========== -->
+<section class="page">
+  <h2>4. Elemen judol</h2>
+  <p class="cap">Item terkait: EVID_KEYWORD, LEGAL_CLAIM, LEGAL_INCONSISTENT</p>
+  <table>
+    <tr><th>Elemen</th><th>Kutipan persis dari halaman</th><th>URL halaman</th></tr>
+    <tr><td>Kata kunci (slot/togel/gacor…)</td><td>ISI</td><td>ISI</td></tr>
+    <tr><td>RTP</td><td>ISI</td><td>ISI</td></tr>
+    <tr><td>Deposit / WD</td><td>ISI</td><td>ISI</td></tr>
+    <tr><td>Bonus / promo</td><td>ISI</td><td>ISI</td></tr>
+    <tr><td>Pasaran / provider game</td><td>ISI</td><td>ISI</td></tr>
+  </table>
+  <p class="cap">Kutipan harus benar-benar ada di respons mentah halaman — panitia mengujinya.</p>
+  <!-- <img src="bukti/02-keyword.png"> -->
+</section>
+
+<!-- ========== 5. KLASTER ========== -->
+<section class="page">
+  <h2>5. Klaster</h2>
+  <p class="cap">Item terkait: KLASTER_SIG1/SIG2/3/10, KLASTER_DOSSIER. Wajib ≥2 kelas sinyal independen.</p>
+  <table>
+    <tr><th>#</th><th>Domain</th><th>Status</th><th>Favicon mmh3</th><th>Tracker ID</th><th>Sertifikat / SAN</th><th>Lain</th></tr>
+    <tr><td>1</td><td>{{SEED}} (seed)</td><td>aktif</td><td>ISI</td><td>ISI</td><td>ISI</td><td></td></tr>
+    <tr><td>2</td><td>ISI</td><td>ISI</td><td>ISI</td><td>ISI</td><td>ISI</td><td></td></tr>
+    <tr><td>3</td><td>ISI</td><td>ISI</td><td>ISI</td><td>ISI</td><td>ISI</td><td></td></tr>
+  </table>
+  <h3>Kelas sinyal yang dipakai</h3>
+  <ul>
+    <li>ISI: mis. Favicon hash sama (kelas: favicon)</li>
+    <li>ISI: mis. GTM-XXXX sama (kelas: tracker)</li>
+  </ul>
+  <h3>Peringatan metodologis</h3>
+  <p class="todo">ISI: sinyal lemah apa yang TIDAK dipakai sendirian (NS pair, IP, ASN), subdomain yang digabung ke domain terdaftar.</p>
+</section>
+
+<!-- ========== 6. PEMBAYARAN ========== -->
+<section class="page">
+  <h2>6. Pembayaran</h2>
+  <p class="cap">Item terkait: PAY_BANK, PAY_EWALLET, PAY_QRIS, PAY_VA, PAY_MAP. Hanya yang terpampang di halaman deposit.</p>
+  <table>
+    <tr><th>Instrumen</th><th>Bank / penyedia</th><th>Nomor / NMID / prefix VA</th><th>Atas nama</th><th>Halaman</th></tr>
+    <tr><td>ISI</td><td>ISI</td><td>ISI</td><td>ISI</td><td>ISI</td></tr>
+  </table>
+  <!-- <img src="bukti/03-deposit.png"> -->
+  <p class="cap">ISI: waktu pengambilan screenshot halaman deposit.</p>
+</section>
+
+<!-- ========== 7. IKLAN ========== -->
+<section class="page">
+  <h2>7. Iklan</h2>
+  <p class="cap">Item terkait: ADS_NETWORK, ADS_REDIRECT, ADS_AUDIT, ADS_STORE</p>
+  <table>
+    <tr><th>Jenis</th><th>ID / nilai</th><th>Ditemukan di</th></tr>
+    <tr><td>Ad network</td><td>ISI</td><td>ISI</td></tr>
+    <tr><td>GA / GTM / Pixel</td><td>ISI</td><td>ISI</td></tr>
+    <tr><td>APK / Play Store</td><td>ISI</td><td>ISI</td></tr>
+  </table>
+  <h3>Rantai redirect (≤5 hop)</h3>
+  <pre>ISI: iklan -> hop1 -> hop2 -> {{SEED}}</pre>
+</section>
+
+<!-- ========== 8. AKSES LEBIH DALAM ========== -->
+<section class="page">
+  <h2>8. Akses lebih dalam</h2>
+  <p class="cap">Item terkait: DEEP_*. Hanya yang terbuka untuk publik, dibaca saja (GET). Hapus bagian ini bila tidak ada temuan.</p>
+  <table>
+    <tr><th>Path</th><th>Status HTTP</th><th>Isi yang terlihat (kutipan)</th></tr>
+    <tr><td>ISI</td><td>ISI</td><td>ISI</td></tr>
+  </table>
+</section>
+
+<!-- ========== 9. TINDAKAN ========== -->
+<section class="page">
+  <h2>9. Tindakan</h2>
+  <p class="cap">Item terkait: ACT_* (diambil yang tertinggi). Nomor tiket ditulis PERSIS.</p>
+  <table>
+    <tr><th>Tanggal</th><th>Dilaporkan ke</th><th>Jalur</th><th>Nomor tiket / aduan</th><th>Status saat submit</th></tr>
+    <tr><td>ISI</td><td>ISI (registrar / hosting / Komdigi / ad network)</td><td>ISI</td><td>ISI</td><td>ISI</td></tr>
+  </table>
+  <!-- <img src="bukti/04-tiket.png"> -->
+</section>
+
+<!-- ========== 10. METODE, PENUTUP, KONTAK ========== -->
+<section class="page">
+  <h2>10. Metode, penutup, dan kontak</h2>
+  <h3>Metode</h3>
+  <p class="todo">ISI: langkah kerja singkat (cara menemukan seed, cara membangun klaster, cara verifikasi).</p>
+  <h3>Penggunaan AI (wajib)</h3>
+  <p>Model: {{AI_USED}}</p>
+  <p class="todo">ISI: bagian yang dikerjakan dengan AI (mis. variasi kata kunci pencarian, klasifikasi halaman, ekstraksi data pembayaran). Semua keluaran AI diverifikasi manual.</p>
+  <h3>Tools</h3>
+  <p>{{TOOLS_USED}}</p>
+  <h3>Kontak</h3>
+  <p>{{CONTACT}}</p>
+</section>
+
+</body>
+</html>

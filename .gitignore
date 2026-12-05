@@ -1,0 +1,25 @@
+# === DATA LOMBA: JANGAN DI-PUSH ===
+# Bukti, screenshot, dossier, claims per domain
+submissions/
+# Log pemakaian AI (berisi isi halaman & jawaban)
+logs/
+# Daftar target / kandidat (bocor = tim lain bisa menyambar; berisi situs korban)
+kandidat-seed.md
+kandidat.txt
+daftar.txt
+terkirim.txt
+antrian.txt
+batch-*.txt
+ditolak-lokal.txt
+hasil-*.txt
+
+# Rahasia (API key TIDAK pernah ditulis ke file, ini jaga-jaga)
+.env
+*.key
+*secret*
+
+# Sampah build / Python
+_dossier.rendered.html
+*.pdf
+__pycache__/
+*.pyc
