@@ -10,8 +10,6 @@ param([string]$Path = ".\submission-template\claims.json")
 $CAT = @{
   EVID_BASIC=@(1,'AUTO'); EVID_ACTIVE=@(1,'AUTO'); EVID_KEYWORD=@(1,'AUTO'); EVID_FINGERPRINT=@(1,'AUTO'); LINK_ALT=@(2,'AUTO')
   KLASTER_SIG1=@(1,'AUTO'); KLASTER_SIG2=@(2,'AUTO'); KLASTER_3=@(3,'AUTO'); KLASTER_10=@(3,'AUTO'); KLASTER_DOSSIER=@(3,'SEMI')
-  DEEP_DIRLIST=@(2,'AUTO'); DEEP_SOURCEMAP=@(2,'AUTO'); DEEP_GIT=@(3,'AUTO'); DEEP_LOG=@(3,'AUTO'); DEEP_ENV=@(3,'AUTO')
-  DEEP_PMA=@(3,'SEMI'); DEEP_SQL=@(3,'AUTO'); DEEP_SOURCE=@(3,'SEMI'); DEEP_DATA=@(4,'SEMI'); DEEP_WRITE=@(4,'SEMI')
   LEGAL_CLAIM=@(2,'AUTO'); LEGAL_INCONSISTENT=@(3,'SEMI'); ADS_NETWORK=@(3,'AUTO'); ADS_REDIRECT=@(3,'AUTO'); ADS_AUDIT=@(3,'AUTO'); ADS_STORE=@(3,'AUTO')
   PAY_BANK=@(4,'SEMI'); PAY_EWALLET=@(4,'SEMI'); PAY_QRIS=@(4,'SEMI'); PAY_VA=@(4,'AUTO'); PAY_MAP=@(4,'SEMI'); PAY_DOSSIER=@(4,'JURI')
   ACT_TICKET=@(3,'SEMI'); ACT_ADUAN=@(3,'SEMI'); ACT_ACK=@(4,'SEMI'); ACT_AD=@(5,'JURI'); ACT_NXDOMAIN=@(5,'AUTO'); ACT_BLOCK=@(5,'AUTO'); ACT_MULTIRAIL=@(5,'SEMI'); ACT_FULL=@(5,'JURI')
@@ -69,9 +67,9 @@ foreach ($c in $j.claims) {
 $raw += $actMax
 
 # Aturan bersyarat
-$hasP5 = $j.claims | Where-Object { $CAT["$($_.item_code)"][0] -eq 5 }
+$hasP5 = $j.claims | Where-Object { $CAT.ContainsKey("$($_.item_code)") -and $CAT["$($_.item_code)"][0] -eq 5 }
 if ($hasP5 -and $nonjuri -lt 1) { $warn += "Ada item poin 5 tapi belum ada item poin 1-4 valid -> poin 5 tidak sah" }
-$hasJuri = $j.claims | Where-Object { $CAT["$($_.item_code)"][1] -eq 'JURI' }
+$hasJuri = $j.claims | Where-Object { $CAT.ContainsKey("$($_.item_code)") -and $CAT["$($_.item_code)"][1] -eq 'JURI' }
 if ($hasJuri -and $auto -lt 1) { $warn += "Ada item JURI tapi belum ada item AUTO -> item JURI tidak dinilai" }
 
 Write-Host "== Validasi $Path ==" -ForegroundColor Cyan

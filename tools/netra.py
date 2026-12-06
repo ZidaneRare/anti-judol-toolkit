@@ -19,7 +19,7 @@ Log ini bukti pemakaian AI untuk bagian "Metode" di dossier. AI = alat bantu; ha
 import argparse, hashlib, json, os, sys, time, urllib.request, urllib.error
 from datetime import datetime, timezone, timedelta
 
-API_URL = os.environ.get("NETRA_API_URL", "https://api.netra.sh/v1/chat/completions")
+API_URL = os.environ.get("NETRA_API_URL", "https://api.netraruntime.com/v1/chat/completions")
 MODEL = "deepseek/deepseek-v4.1-flash:uncensored"
 LOG = os.environ.get("NETRA_LOG") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "logs", "netra-log.jsonl")
 WIB = timezone(timedelta(hours=7))

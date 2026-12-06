@@ -1,0 +1,16 @@
+TEMPLATE ALASAN — aduankonten.id (Kandungan Konten: Perjudian)
+Min 20 huruf. Ganti [DOMAIN] dan [BRAND]. Bisa langsung copy-paste.
+
+=== VERSI UNIVERSAL (paling gampang, tempel apa adanya) ===
+Situs ini merupakan situs judi online yang menyediakan permainan slot, togel, dan casino serta menargetkan pengguna di Indonesia. Halaman memuat ajakan daftar/login, bonus, dan metode deposit bank lokal dan e-wallet (DANA, OVO, QRIS). Judi daring melanggar hukum di Indonesia. Mohon ditindaklanjuti dan diblokir.
+
+=== VERSI DENGAN NAMA (lebih kuat, isi [BRAND] & [DOMAIN]) ===
+Situs [DOMAIN] bermerek [BRAND] adalah situs judi online (slot, togel, casino, sportsbook) yang menargetkan pengguna Indonesia. Halaman berbahasa Indonesia, memuat tombol Daftar/Login, bonus member baru, dan deposit via bank lokal (BCA, Mandiri, BRI) serta e-wallet (DANA, OVO, QRIS). Konten perjudian daring melanggar UU No. 1 Tahun 2024 (ITE) Pasal 27 ayat (2). Mohon diblokir.
+
+--- Catatan ---
+- Kategori/Kandungan Konten: pilih "Perjudian".
+- Dasar Hukum biasanya auto-terisi (UU ITE Pasal 27(2)) — biarkan.
+- Upload Tangkapan Layar: pakai screenshot situsnya (file .png), BUKAN dossier.
+- Setelah kirim: catat Kode Laporan / Kode Dukungan (muncul di konfirmasi atau menu Lacak Aduan).
+  Kalau situs sudah pernah dilaporkan, kamu dapat "Kode Dukungan" — itu tetap sah dipakai (ACT_ADUAN).
+- Kasih kodenya ke Claude: format "domain.com — KODE" biar ditambah ke submission.

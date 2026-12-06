@@ -9,6 +9,6 @@
   ],
   "cluster_claim": [],
   "tools_used": [],
-  "ai_used": ["deepseek/deepseek-v4.1-flash:uncensored via api.netra.sh"],
+  "ai_used": ["deepseek/deepseek-v4.1-flash:uncensored via Netra (api.netraruntime.com)"],
   "contact": ""
 }

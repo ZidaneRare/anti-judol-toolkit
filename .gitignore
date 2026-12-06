@@ -23,3 +23,11 @@ _dossier.rendered.html
 *.pdf
 __pycache__/
 *.pyc
+
+# File konteks dari panitia (bukan punya kita)
+CLAUDE.md
+AGENTS.md
+CONTEXT.md
+kandidat-baru.txt
+ANTRIAN-SUBMIT.md
+RUNBOOK.md
